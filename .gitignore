@@ -7,3 +7,7 @@ userdata/
 last_run.log
 ls_dump.bin
 bug_reports
+.ninja_deps
+.ninja_log
+GAME DATA/
+UPDATE AND GAME DATA HERE/

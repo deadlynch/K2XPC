@@ -8,6 +8,7 @@
 #include <stdint.h>
 #include <stddef.h>
 #include <immintrin.h>
+#include "avx1_compat.h"
 
 // The runtime's functions the game code calls: exported by the exe, imported by the game module
 #if defined(KZ_GAME_DLL)

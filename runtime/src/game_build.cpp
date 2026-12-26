@@ -243,7 +243,7 @@ bool game_build_run(GameBuild& b) {
     if (int r = run(q(T / CLANG) + ppu_flags + L" -Ycppu_funcs.h -Fp" + q(pch) + L" -I" + q(ppu) + L" -c " + q(work / "ppu_pch.cpp") + L" /Fo" + q(work / "ppu_pch.obj"), work / "ppu_pch.log"); r)
         return fail("compiling ppu_funcs.h failed (" + std::to_string(r) + "):\n" + tail(work / "ppu_pch.log"));
 #else
-    const std::wstring common = L" -std=c++20 -O2 -DNDEBUG -march=x86-64-v3 -ffp-contract=off -fno-strict-aliasing -fno-math-errno -fPIC -fvisibility=hidden -fno-exceptions -fno-rtti -fno-stack-protector -DKZ_GAME_DLL -D__MM_MALLOC_H -Wno-unused-label -Wno-unused-variable -nostdlibinc -I" + q(T / "sdk/game") + L" -I" + q(T / "sdk/include") + L" -include " + q(T / "sdk/game/prefix.h");
+    const std::wstring common = L" -std=c++20 -O2 -DNDEBUG -march=bdver2 -ffp-contract=off -fno-strict-aliasing -fno-math-errno -fPIC -fvisibility=hidden -fno-exceptions -fno-rtti -fno-stack-protector -DKZ_GAME_DLL -D__MM_MALLOC_H -Wno-unused-label -Wno-unused-variable -nostdlibinc -I" + q(T / "sdk/game") + L" -I" + q(T / "sdk/include") + L" -include " + q(T / "sdk/game/prefix.h");
     const std::wstring ppu_flags = common + L" -fno-slp-vectorize", spu_flags = common + L" -frounding-math -fdenormal-fp-math=preserve-sign";
     const fs::path pch = work / "ppu_funcs.pch"; { std::ofstream(work / "ppu_pch.h") << "#include \"ppu_funcs.h\"\n"; }
     const std::wstring ppu_pch_flags = ppu_flags + L" -include-pch " + q(pch) + L" -I" + q(ppu);

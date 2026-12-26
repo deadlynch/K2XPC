@@ -1,3 +1,5 @@
+> **Unofficial branch for AMD FX (Piledriver) processors without AVX2, Linux only.** See [docs/AMD_FX.md](docs/AMD_FX.md). The official project is [dodoflump/K2XPC](https://github.com/dodoflump/K2XPC).
+
 <p align="center"><img src="assets/title.svg" alt="K2XPC: Killzone 2 on PC" width="760"></p>
 
 **K2XPC runs Killzone 2 natively on Windows, Linux and the Steam Deck, built from your own copy of the game.** It is not an emulator: the game's original

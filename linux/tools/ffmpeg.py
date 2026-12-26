@@ -12,7 +12,7 @@ def objs(lib, mk):
         r |= {w for w in m[4].split('#')[0].split() if w.endswith('.o')}
     return {(lib, o if o.startswith('x86/') or mk == 'Makefile' else 'x86/' + o) for o in r}
 todo = sorted({('libavcodec', 'aom_film_grain.o')} | objs('libavutil', 'Makefile') | objs('libavutil', 'x86/Makefile') | objs('libavcodec', 'Makefile') | objs('libavcodec', 'x86/Makefile'))
-flags = os.environ['LX'].split() + f'-std=c17 -O3 -fPIC -march=x86-64-v3 -fno-math-errno -fno-signed-zeros -ffunction-sections -fdata-sections -pthread -w -DHAVE_AV_CONFIG_H -DZLIB_CONST -D_ISOC11_SOURCE -D_FILE_OFFSET_BITS=64 -D_LARGEFILE_SOURCE -D_POSIX_C_SOURCE=200112 -D_XOPEN_SOURCE=600 -D_GNU_SOURCE -DPIC -I{C} -I{S} -I{C}/libavcodec -I{C}/libavutil'.split()
+flags = os.environ['LX'].split() + f'-std=c17 -O3 -fPIC -march=bdver2 -fno-math-errno -fno-signed-zeros -ffunction-sections -fdata-sections -pthread -w -DHAVE_AV_CONFIG_H -DZLIB_CONST -D_ISOC11_SOURCE -D_FILE_OFFSET_BITS=64 -D_LARGEFILE_SOURCE -D_POSIX_C_SOURCE=200112 -D_XOPEN_SOURCE=600 -D_GNU_SOURCE -DPIC -I{C} -I{S} -I{C}/libavcodec -I{C}/libavutil'.split()
 flags = [f for f in flags if f != '-nostdinc++']
 def one(j):
     lib, o = j; src = f'{S}/{lib}/{o[:-2]}.c'; out = f'{O}/{lib}/{o}'
